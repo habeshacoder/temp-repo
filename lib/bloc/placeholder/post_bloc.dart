@@ -12,6 +12,12 @@ class PostBloc extends Bloc<PostEvent, PostState> {
     on<PostFetch>((event, emit) async {
       final res = await dio.get("https://jsonplaceholder.org/posts");
 
+      final List<PostModel> posts = (res.data as List)
+          .map((rawpost) => PostModel.fromJson(rawpost))
+          .toList();
+
+      emit(PostSuccess(posts: posts, statusCode: res.statusCode!));
+
       debugPrint("response:  ${res.data}");
       debugPrint("extra:  ${res.extra}");
       debugPrint("status code:  ${res.statusCode}");
